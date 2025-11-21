@@ -2,6 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'firebase_options.dart';
 
+// ⭐ IMPORTANTE: importa tu servicio de la PokeAPI
+import 'poke_api_service.dart';
+
+// Crea instancia global del servicio
+final api = PokeApiService();
+
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp(
@@ -36,10 +42,25 @@ class MyHomePage extends StatefulWidget {
 class _MyHomePageState extends State<MyHomePage> {
   int _counter = 0;
 
+  // Llamaremos tu función aquí
+  @override
+  void initState() {
+    super.initState();
+    cargarPokemons(); // ⭐ Aquí se ejecuta al iniciar la pantalla
+  }
+
+  // Tu función para cargar Pokémon
+  void cargarPokemons() async {
+    final lista = await api.fetchPokemonList(limit: 10);
+    print("Pokémon cargados:");
+    print(lista); // Muestra la lista en consola
+  }
+
+  // Tu contador (con incremento y decremento)
   void _incrementCounter() {
     setState(() {
       _counter++;
-      _counter--; // mantenemos tu decremento extra si quieres
+      _counter--; // como lo dejaste, se vuelve a restar
     });
   }
 
